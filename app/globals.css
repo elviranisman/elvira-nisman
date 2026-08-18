@@ -1779,3 +1779,83 @@ button {
     background: var(--c-black);
     color: var(--c-accent);
 }
+
+
+.consentBanner {
+    position: fixed;
+    left: 15px;
+    right: 15px;
+    bottom: 15px;
+    z-index: 2400;
+    max-width: 420px;
+    background: var(--c-black);
+    color: var(--c-white);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    animation: consentIn 0.5s var(--ease-simple);
+}
+
+@media (min-width: 769px) {
+    .consentBanner {
+        left: 21px;
+        bottom: 21px;
+    }
+}
+
+@media (min-width: 1025px) {
+    .consentBanner {
+        left: 88px;
+        bottom: 28px;
+    }
+}
+
+@keyframes consentIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.consentBanner>.text {
+    margin: 0;
+    font-size: 11px;
+    line-height: 180%;
+}
+
+.consentBanner>.actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.consentBanner>.actions>.accept {
+    background: var(--c-accent);
+    color: var(--c-black);
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    padding: 10px 20px;
+    transition: background 0.25s var(--ease-simple), color 0.25s var(--ease-simple);
+}
+
+.consentBanner>.actions>.accept:hover {
+    background: var(--c-white);
+}
+
+.consentBanner>.actions>.decline {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    opacity: 0.5;
+    transition: opacity 0.2s ease-out;
+}
+
+.consentBanner>.actions>.decline:hover {
+    opacity: 1;
+}

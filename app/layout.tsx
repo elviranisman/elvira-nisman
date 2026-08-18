@@ -3,6 +3,7 @@ import { Montserrat, Notable } from "next/font/google";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { AppHeader } from "@/components/AppHeader";
 import { JsonLd } from "@/components/JsonLd";
+import { Consent } from "@/components/Consent";
 import {
   keywords,
   siteDescription,
@@ -90,6 +91,7 @@ export default function RootLayout({
     <html lang="en" className={`${montserrat.variable} ${notable.variable}`}>
       <body>
         <JsonLd data={siteJsonLd} />
+        <Consent />
         <SmoothScroll>
           <AppHeader />
           {children}
