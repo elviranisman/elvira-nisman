@@ -13,6 +13,11 @@ const siteLinks = [
   { label: "Shop", href: "/shop" },
 ];
 
+const legalLinks = [
+  { label: "Impressum", href: "/impressum" },
+  { label: "Datenschutz", href: "/datenschutz" },
+];
+
 const bigLinks = [
   ...categories.map((category) => ({ label: category, href: `/${category}` })),
   { label: "Social media", href: "/social-media" },
@@ -131,6 +136,13 @@ export function AppHeader() {
               onClick={closeMenu}
               className={`smallLink${pathname === link.href ? " -active" : ""}`}
             >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+        <nav className="legal">
+          {legalLinks.map((link) => (
+            <Link key={link.href} href={link.href} onClick={closeMenu}>
               {link.label}
             </Link>
           ))}

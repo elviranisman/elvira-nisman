@@ -44,3 +44,5 @@ next-env.d.ts
 /.sanity/
 /dist/
 /converted/
+/.impeccable/
+*.md

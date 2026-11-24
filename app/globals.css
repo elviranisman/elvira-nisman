@@ -404,6 +404,23 @@ button {
     .menuScreen>.small>.smallLink.-active:nth-child(3) {
         margin-right: -7px;
     }
+
+    .menuScreen>.legal {
+        flex-shrink: 0;
+        display: flex;
+        gap: 20px;
+        padding-top: 28px;
+        font-size: 10px;
+        letter-spacing: 0.18em;
+    }
+
+    .menuScreen>.legal>a {
+        transition: opacity 0.2s ease-out;
+    }
+
+    .menuScreen>.legal>a:hover {
+        opacity: 0.5;
+    }
 }
 
 .infiniteTrack {
@@ -704,6 +721,7 @@ button {
 .categoryPage>.pageTitle,
 .aboutPage>.pageTitle,
 .contactPage>.pageTitle,
+.legalPage>.pageTitle,
 .socialPage>.pageTitle,
 .shopPage>.pageTitle {
     font-family: var(--font-notable), sans-serif;
@@ -719,6 +737,7 @@ button {
     .categoryPage>.pageTitle,
     .aboutPage>.pageTitle,
     .contactPage>.pageTitle,
+    .legalPage>.pageTitle,
     .socialPage>.pageTitle,
     .shopPage>.pageTitle {
         margin-bottom: 110px;
@@ -747,16 +766,19 @@ button {
     }
 }
 
-.categoryPage>.filters>.filter {
+.categoryPage>.filters>.filter,
+.shopPage>.filters>.filter {
     opacity: 0.45;
     transition: opacity 0.2s ease-out;
 }
 
-.categoryPage>.filters>.filter:hover {
+.categoryPage>.filters>.filter:hover,
+.shopPage>.filters>.filter:hover {
     opacity: 1;
 }
 
-.categoryPage>.filters>.filter.-active {
+.categoryPage>.filters>.filter.-active,
+.shopPage>.filters>.filter.-active {
     opacity: 1;
     text-decoration: underline;
     text-underline-offset: 3px;
@@ -1062,6 +1084,125 @@ button {
         grid-column: 5 / span 8;
         font-size: 15px;
     }
+}
+
+
+.contactPage>.legal {
+    display: flex;
+    gap: 28px;
+    margin-top: 48px;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+}
+
+.contactPage>.legal>a {
+    transition: opacity 0.25s ease-out;
+}
+
+.contactPage>.legal>a:hover {
+    opacity: 0.4;
+}
+
+
+.legalPage {
+    padding: 130px 15px 140px;
+}
+
+@media (min-width: 769px) {
+    .legalPage {
+        padding: 160px 21px 160px;
+    }
+}
+
+@media (min-width: 1025px) {
+    .legalPage {
+        padding: 170px 80px 200px 88px;
+    }
+}
+
+.legalPage>.updated {
+    margin: -40px 0 56px;
+}
+
+@media (min-width: 1025px) {
+    .legalPage>.updated {
+        margin: -70px 0 80px;
+    }
+}
+
+.legalPage>.body {
+    max-width: 68ch;
+    text-transform: none;
+    letter-spacing: 0.01em;
+    font-size: 13px;
+    line-height: 175%;
+    overflow-wrap: anywhere;
+}
+
+@media (min-width: 1025px) {
+    .legalPage>.body {
+        margin-left: calc((100% + 16px) / 12 * 5);
+        font-size: 14px;
+    }
+}
+
+.legalPage>.body>section+section {
+    margin-top: 56px;
+}
+
+.legalPage>.body h2,
+.legalPage>.body h3 {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 140%;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0 0 16px;
+}
+
+.legalPage>.body h3 {
+    margin-top: 36px;
+}
+
+.legalPage>.body p,
+.legalPage>.body ul {
+    margin: 0 0 14px;
+}
+
+.legalPage>.body ul {
+    padding-left: 18px;
+}
+
+.legalPage>.body li+li {
+    margin-top: 6px;
+}
+
+.legalPage>.body strong {
+    font-weight: 500;
+}
+
+.legalPage>.body a,
+.legalPage>.body .cookieSettings {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    transition: opacity 0.2s ease-out;
+}
+
+.legalPage>.body .cookieSettings {
+    text-transform: none;
+    letter-spacing: inherit;
+    font-weight: 500;
+}
+
+.legalPage>.body a:hover,
+.legalPage>.body .cookieSettings:hover {
+    opacity: 0.5;
+}
+
+.legalPage>.body>.credit {
+    margin-top: 72px;
+    font-size: 11px;
 }
 
 
@@ -1554,6 +1695,20 @@ button {
     }
 }
 
+.shopPage>.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    margin: 0 0 56px;
+    font-size: 11px;
+}
+
+@media (min-width: 1025px) {
+    .shopPage>.filters {
+        margin-bottom: 80px;
+    }
+}
+
 .shopPage>.grid {
     list-style: none;
     margin: 0;
@@ -1827,6 +1982,11 @@ button {
     margin: 0;
     font-size: 11px;
     line-height: 180%;
+}
+
+.consentBanner>.text>.policy {
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 .consentBanner>.actions {

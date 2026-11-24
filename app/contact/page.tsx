@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getContactItems } from "@/lib/sanity";
 import { pageMetadata } from "@/lib/seo";
 
@@ -28,6 +29,10 @@ export default async function ContactPage() {
           </li>
         ))}
       </ul>
+      <nav className="legal">
+        <Link href="/impressum">Impressum</Link>
+        <Link href="/datenschutz">Datenschutz</Link>
+      </nav>
     </div>
   );
 }
