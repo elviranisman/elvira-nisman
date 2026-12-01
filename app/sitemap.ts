@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getProjects } from "@/lib/sanity";
+import { getShopCatalog } from "@/lib/shopify";
 import { categories } from "@/lib/projects";
 import { siteUrl } from "@/lib/seo";
 
@@ -7,7 +8,7 @@ export const dynamic = "force-static";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
-  const projects = await getProjects();
+  const [projects, catalog] = await Promise.all([getProjects(), getShopCatalog()]);
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${siteUrl}/`, lastModified: now, changeFrequency: "monthly", priority: 1 },
@@ -33,5 +34,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...categoryRoutes, ...projectRoutes];
+  const productRoutes: MetadataRoute.Sitemap = catalog.products.map((product) => ({
+    url: `${siteUrl}/shop/${product.handle}`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.6,
+  }));
+
+  return [...staticRoutes, ...categoryRoutes, ...projectRoutes, ...productRoutes];
 }

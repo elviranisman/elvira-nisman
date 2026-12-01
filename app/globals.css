@@ -1746,24 +1746,24 @@ button {
     font-weight: 600;
 }
 
-.shopPage .product .variants {
-    list-style: none;
-    margin: 8px 0 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 18px;
+.shopPage .product .card {
+    display: block;
 }
 
-.shopPage .product .variants a {
+@media (min-width: 1024px) {
+    .shopPage .product .card:hover .media img {
+        opacity: 0.85;
+    }
+
+    .shopPage .product .card:hover .title {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+}
+
+.shopPage .product .price {
+    margin: 6px 0 0;
     font-size: 11px;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    transition: opacity 0.2s ease-out;
-}
-
-.shopPage .product .variants a:hover {
-    opacity: 0.5;
 }
 
 .shopPage .product .soldOut {
@@ -1773,6 +1773,157 @@ button {
     opacity: 0.45;
 }
 
+
+.productPage {
+    padding: 130px 15px 140px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px 16px;
+}
+
+@media (min-width: 769px) {
+    .productPage {
+        padding: 160px 21px 160px;
+    }
+}
+
+@media (min-width: 1025px) {
+    .productPage {
+        padding: 170px 80px 200px 88px;
+        grid-template-columns: repeat(12, 1fr);
+        align-items: start;
+    }
+
+    .productPage>.gallery {
+        grid-column: 1 / span 7;
+    }
+
+    .productPage>.details {
+        grid-column: 9 / span 4;
+        position: sticky;
+        top: 120px;
+    }
+}
+
+.productPage>.gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+@media (min-width: 769px) {
+    .productPage>.gallery {
+        gap: 24px;
+    }
+}
+
+.productPage>.gallery img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.productPage>.details>.back {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: opacity 0.2s ease-out;
+}
+
+.productPage>.details>.back:hover {
+    opacity: 0.5;
+}
+
+.productPage>.details>.title {
+    margin: 40px 0 0;
+    font-family: var(--font-notable), sans-serif;
+    font-size: clamp(28px, 4vw, 52px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: 0.04em;
+}
+
+.productPage>.details>.collection {
+    margin: 14px 0 0;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    opacity: 0.5;
+}
+
+.productPage>.details>.description {
+    margin-top: 32px;
+    max-width: 46ch;
+    font-size: 13px;
+    line-height: 190%;
+    letter-spacing: 0.01em;
+    text-transform: none;
+}
+
+.productPage>.details>.description> :first-child {
+    margin-top: 0;
+}
+
+.productPage>.details>.description p,
+.productPage>.details>.description ul {
+    margin: 0 0 14px;
+}
+
+.productPage>.details>.description a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.productPage>.details>.variants {
+    list-style: none;
+    margin: 40px 0 0;
+    padding: 0;
+    border-top: 1px solid var(--c-black);
+}
+
+.productPage>.details>.variants>.variant {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: baseline;
+    gap: 20px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--c-black);
+    font-size: 12px;
+}
+
+.productPage>.details>.variants>.variant>.price {
+    font-weight: 500;
+}
+
+.productPage>.details>.variants>.variant>.buy {
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: opacity 0.2s ease-out;
+}
+
+.productPage>.details>.variants>.variant>a.buy:hover {
+    opacity: 0.5;
+}
+
+.productPage>.details>.variants>.variant.-soldOut {
+    opacity: 0.45;
+}
+
+.productPage>.details>.variants>.variant.-soldOut>.buy {
+    text-decoration: none;
+    font-weight: 400;
+}
+
+.productPage>.details>.soldOut {
+    margin: 40px 0 0;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    opacity: 0.45;
+}
 
 .aboutPage>.exhibitions {
     margin-top: 140px;

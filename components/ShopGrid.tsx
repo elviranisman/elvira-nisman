@@ -1,47 +1,48 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import type { ShopCollection, ShopProduct } from "@/lib/shopify";
 
 const allPrints = "all";
 
-function variantLabel(title: string, price: string) {
-  return title === "Default Title" ? `Buy — ${price}` : `${title} — ${price}`;
+function priceLabel(product: ShopProduct) {
+  const available = product.variants.filter((variant) => variant.available);
+  if (available.length === 0) return null;
+  const cheapest = available.reduce((low, variant) =>
+    Number(variant.amount) < Number(low.amount) ? variant : low
+  );
+  const varied = available.some((variant) => variant.amount !== cheapest.amount);
+  return varied ? `From ${cheapest.price}` : cheapest.price;
 }
 
 function ProductCard({ product }: { product: ShopProduct }) {
+  const price = product.available ? priceLabel(product) : null;
+
   return (
     <li className={`product${product.available ? "" : " -soldOut"}`}>
-      {product.image && (
-        <div className="media">
-          <Image
-            src={product.image.src}
-            alt={product.title}
-            width={product.image.width}
-            height={product.image.height}
-            sizes="(min-width: 769px) 50vw, 100vw"
-          />
-        </div>
-      )}
-      <div className="info">
-        <h2 className="title">{product.title}</h2>
-        {product.available ? (
-          <ul className="variants">
-            {product.variants
-              .filter((variant) => variant.available)
-              .map((variant) => (
-                <li key={variant.id}>
-                  <a href={variant.url}>
-                    {variantLabel(variant.title, variant.price)}
-                  </a>
-                </li>
-              ))}
-          </ul>
-        ) : (
-          <p className="soldOut">Edition sold out</p>
+      <Link href={`/shop/${product.handle}`} className="card">
+        {product.image && (
+          <div className="media">
+            <Image
+              src={product.image.src}
+              alt={product.image.alt}
+              width={product.image.width}
+              height={product.image.height}
+              sizes="(min-width: 769px) 50vw, 100vw"
+            />
+          </div>
         )}
-      </div>
+        <div className="info">
+          <h2 className="title">{product.title}</h2>
+          {price ? (
+            <p className="price">{price}</p>
+          ) : (
+            <p className="soldOut">Edition sold out</p>
+          )}
+        </div>
+      </Link>
     </li>
   );
 }

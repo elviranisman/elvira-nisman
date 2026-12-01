@@ -1,16 +1,28 @@
+export type ShopImage = {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+};
+
 export type ShopVariant = {
   id: string;
   title: string;
   price: string;
+  amount: string;
+  currency: string;
   available: boolean;
   url: string;
 };
 
 export type ShopProduct = {
   id: string;
+  handle: string;
   title: string;
   description: string;
-  image: { src: string; width: number; height: number } | null;
+  descriptionHtml: string;
+  image: ShopImage | null;
+  images: ShopImage[];
   available: boolean;
   variants: ShopVariant[];
   collections: string[];
@@ -46,10 +58,21 @@ const query = `{
     edges {
       node {
         id
+        handle
         title
         description
+        descriptionHtml
         availableForSale
-        featuredImage { url width height }
+        images(first: 20) {
+          edges {
+            node {
+              url
+              width
+              height
+              altText
+            }
+          }
+        }
         collections(first: 20) {
           edges {
             node {
@@ -92,12 +115,21 @@ type RawVariant = {
   price: { amount: string; currencyCode: string };
 };
 
+type RawImage = {
+  url: string;
+  width: number;
+  height: number;
+  altText: string | null;
+};
+
 type RawProduct = {
   id: string;
+  handle: string;
   title: string;
   description: string;
+  descriptionHtml: string;
   availableForSale: boolean;
-  featuredImage: { url: string; width: number; height: number } | null;
+  images: { edges: { node: RawImage }[] };
   variants: { edges: { node: RawVariant }[] };
   collections: { edges: { node: { handle: string } }[] };
 };
@@ -106,23 +138,35 @@ type RawCollection = { handle: string; title: string };
 
 const emptyCatalog: ShopCatalog = { products: [], collections: [] };
 
+function mapImages(node: RawProduct): ShopImage[] {
+  return (node.images?.edges ?? [])
+    .map(({ node: image }) => image)
+    .filter((image) => image.url && image.width && image.height)
+    .map((image, index) => ({
+      src: image.url,
+      width: image.width,
+      height: image.height,
+      alt: image.altText || `${node.title}, print by Elvira Nisman, image ${index + 1}`,
+    }));
+}
+
 function mapProduct(node: RawProduct): ShopProduct {
+  const images = mapImages(node);
   return {
     id: node.id,
+    handle: node.handle,
     title: node.title,
     description: node.description ?? "",
+    descriptionHtml: node.descriptionHtml ?? "",
     available: node.availableForSale,
-    image: node.featuredImage
-      ? {
-          src: node.featuredImage.url,
-          width: node.featuredImage.width,
-          height: node.featuredImage.height,
-        }
-      : null,
+    image: images[0] ?? null,
+    images,
     variants: node.variants.edges.map(({ node: variant }) => ({
       id: variant.id,
       title: variant.title,
       price: formatPrice(variant.price.amount, variant.price.currencyCode),
+      amount: variant.price.amount,
+      currency: variant.price.currencyCode,
       available: variant.availableForSale,
       url: variantUrl(variant.id),
     })),
@@ -169,4 +213,14 @@ export async function getShopCatalog(): Promise<ShopCatalog> {
   } catch {
     return emptyCatalog;
   }
+}
+
+export async function getShopProduct(handle: string) {
+  const { products, collections } = await getShopCatalog();
+  const product = products.find((entry) => entry.handle === handle);
+  if (!product) return null;
+  const collection = collections.find((entry) =>
+    product.collections.includes(entry.handle)
+  );
+  return { product, collection: collection ?? null };
 }
