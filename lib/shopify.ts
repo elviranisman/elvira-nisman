@@ -54,7 +54,7 @@ const query = `{
       }
     }
   }
-  products(first: 50, sortKey: CREATED_AT, reverse: true) {
+  products(first: 100, sortKey: CREATED_AT, reverse: true) {
     edges {
       node {
         id
@@ -63,7 +63,7 @@ const query = `{
         description
         descriptionHtml
         availableForSale
-        images(first: 20) {
+        images(first: 100) {
           edges {
             node {
               url
@@ -80,7 +80,7 @@ const query = `{
             }
           }
         }
-        variants(first: 20) {
+        variants(first: 100) {
           edges {
             node {
               id
