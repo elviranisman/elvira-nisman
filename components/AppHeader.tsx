@@ -21,12 +21,12 @@ const legalLinks = [
 const bigLinks = [
   ...categories.map((category) => ({ label: category, href: `/${category}` })),
   { label: "Social media", href: "/social-media" },
+  { label: "Shop", href: "/shop" },
 ];
 
 const smallLinks = [
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
-  { label: "Shop", href: "/shop" },
 ];
 
 function CategoryLinks({ onNavigate }: { onNavigate?: () => void }) {
